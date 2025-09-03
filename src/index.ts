@@ -1,4 +1,4 @@
-﻿let itIsString: string = 'Десять.';
+﻿/*let itIsString: string = 'Десять.';
 console.log(itIsString);
 
 let itIsNumber: number = 10;
@@ -59,4 +59,42 @@ console.log('Новая длина массива', numberArray.length);
 
 // сортировку числового массива.
 numberArray.sort((a, b) => a-b);
-console.log('Отсортированный массив:', numberArray);
+console.log('Отсортированный массив:', numberArray);*/
+
+
+//TypeScript: операторы, условия и циклы, числа
+
+//Подготовка данных
+
+let initData: number[] = [];
+for (let i = 1; i<=100; i++) {initData.push(i)};
+console.log(`массив initData, содержащий числа от 1 до 100 ${initData}`);
+
+let results: number[] = [];
+
+//Использование операторов и условий
+
+for (let index = 0; index < initData.length; index++) {
+  if (initData[index] !== undefined) {
+    initData[index]! += 2;
+if (initData[index]! % 2 === 0){
+   results.push(initData[index]!)
+}
+}
+}
+console.log(`Если полученное число четное, добавьте его в массив results: ${results}`);
+
+//Создание нового массива
+let squareRootResults: number[] = [];
+for (let index = 0; index < results.length; index++) {
+  if (results[index] !== undefined) {
+    squareRootResults.push(Math.sqrt(results[index]!));
+  }
+}
+console.log(`На каждой итерации цикла, вычислите квадратный корень текущего числа, и добавьте результат в squareRootResults: ${squareRootResults}`);
+
+//Условия и вывод данных
+for (let num of squareRootResults) {if (num>7) {
+console.log(`Создайте условие, которое проверяет, есть ли в squareRootResults хотя бы одно число, большее 7. Если такое число есть, выведите его в консоль ${num}`)
+break;
+}};
