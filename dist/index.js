@@ -97,131 +97,161 @@ break;
 }};*/
 //Функции в TypeScript
 //1. Функция расчета двойного факториала
-let yourNum = prompt(`Введите число n (n>=0).`);
-const num = Number(yourNum);
-const doubleN = (num) => {
-    if (yourNum === null) {
-        alert('Ввод отменён.');
-    }
-    else if (num < 0 || isNaN(num) || yourNum.trim() === '') {
-        alert(`Введите корректное значение n>=0`);
-        yourNum = prompt(`Введите число n (n>=0).`);
-        doubleN(Number(yourNum));
-        return;
-    }
-    else {
-        alert(`Результаты в консоли.`);
-        if (num === 0 || num === 1) {
-            console.log(`Двойной факториал: ${num}!! = 1`);
-            return;
-        }
-        let result = num;
-        let i = num - 2;
-        while (i > 0) {
-            result *= i;
-            i -= 2;
-        }
-        console.log(`Двойной факториал: ${num}!! = ${result}.`);
-    }
-};
+/*let yourNum:string | null = prompt(`Введите число n (n>=0).`);
+
+const num:number = Number(yourNum);
+
+const doubleN = (num: number) => {if (yourNum === null) {alert('Ввод отменён.');
+} else
+  if (num < 0 || isNaN(num)||yourNum.trim() === '') {
+    alert(`Введите корректное значение n>=0`);
+    yourNum = prompt(`Введите число n (n>=0).`);
+    doubleN(Number(yourNum));
+       return;}
+else {
+   alert(`Результаты в консоли.`);
+ if (num === 0 || num === 1) {
+    console.log(`Двойной факториал: ${num}!! = 1`);
+    return;
+  }
+  
+let result:number = num;
+let i = num - 2;
+  while (i>0) {
+  result *= i;
+  i-=2;
+  }
+  console.log(`Двойной факториал: ${num}!! = ${result}.`)
+}}
+
 doubleN(num);
+
 //2. Функция с rest параметрами
-let input = [5, "гора", 17, 327, "0", "семь", -3, "5/7", 0.75];
-const arrFunction = (...input) => {
-    let resultArr = [];
-    for (let item of input) {
-        if (typeof (item) === "number") {
-            resultArr.push(item);
-        }
+let input: Array<string|number> = [5, "гора", 17, 327, "0", "семь", -3, "5/7", 0.75]
+
+const arrFunction = (...input: Array<string | number>) => {
+  let resultArr: number[] = [];
+  for (let item of input) {
+    if (typeof(item) ==="number") {
+resultArr.push(item)
     }
-    console.log("Массив только чисел из предоставленных аргументов", resultArr);
-    return resultArr;
+  }
+  console.log("Массив только чисел из предоставленных аргументов", resultArr);
+  return resultArr
 };
+
 arrFunction(...input);
-function calculate(operand, num1, num2) {
-    if (typeof operand === "string" && typeof num1 === "number" && typeof num2 === "number") {
-        let math;
-        switch (operand) {
-            case "+":
-                math = num1 + num2;
-                break;
-            case "-":
-                math = num1 - num2;
-                break;
-            case "*":
-                math = num1 * num2;
-                break;
-            case "/":
-                if (num2 === 0) {
-                    console.log("На ноль делить нельзя");
-                    return;
-                }
-                else {
-                    math = num1 / num2;
-                }
-                break;
-            default:
-                console.log("Неподдерживаемый оператор");
-                return;
+
+//3. Перегрузка функций
+function calculate (operand:string, num1: number, num2: number): number;
+function calculate (operand:string[], num1: number[]): number;
+
+//let calculate = (operand: string, arg1: number | number[], arg2?: number) => {...};
+
+function calculate(operand: string, num1: number, num2: number): number;
+function calculate(operand: string[], num1: number[]): number;
+
+function calculate(operand: any, num1: any, num2?: any): any {
+  if (typeof operand === "string" && typeof num1 === "number" && typeof num2 === "number") {
+    let math;
+    switch (operand) {
+      case "+":
+        math = num1 + num2;
+        break;
+      case "-":
+        math = num1 - num2;
+        break;
+      case "*":
+        math = num1 * num2;
+        break;
+      case "/":
+        if (num2 === 0) {
+          console.log("На ноль делить нельзя");
+          return;
+        } else {
+          math = num1 / num2;
         }
-        return math;
-    }
-    else if (Array.isArray(operand) && Array.isArray(num1)) {
-        if (num1.length !== operand.length + 1) {
-            console.log("Количество операторов должно быть на 1 меньше количества чисел");
-            return;
-        }
-        let numbers = [...num1];
-        let operators = [...operand];
-        for (let i = 0; i < operators.length;) {
-            if (operators[i] === "*" || operators[i] === "/") {
-                if (operators[i] === "/" && numbers[i + 1] === 0) {
-                    throw new Error("Деление на ноль");
-                }
-                numbers[i] = operators[i] === "*" ? numbers[i] * numbers[i + 1] : numbers[i] / numbers[i + 1];
-                numbers.splice(i + 1, 1);
-                operators.splice(i, 1);
-            }
-            else {
-                i++;
-            }
-        }
-        let result = numbers[0];
-        for (let i = 0; i < operators.length; i++) {
-            if (operators[i] === "+") {
-                result += numbers[i + 1];
-            }
-            else if (operators[i] === "-") {
-                result -= numbers[i + 1];
-            }
-            else {
-                console.log("Неподдерживаемый оператор");
-                return;
-            }
-        }
-        return result;
-    }
-    else {
-        console.log("Неверный ввод");
+        break;
+      default:
+        console.log("Неподдерживаемый оператор");
         return;
     }
+    return math;
+  }
+  else if (Array.isArray(operand) && Array.isArray(num1)) {
+    if (num1.length !== operand.length + 1) {
+      console.log("Количество операторов должно быть на 1 меньше количества чисел");
+      return;
+    }
+    let numbers = [...num1];
+    let operators = [...operand];
+
+    for (let i = 0; i < operators.length; ) {
+      if (operators[i] === "*" || operators[i] === "/") {
+        if (operators[i] === "/" && numbers[i + 1] === 0) {
+          throw new Error("Деление на ноль");
+        }
+        numbers[i] = operators[i] === "*" ? numbers[i] * numbers[i + 1] : numbers[i] / numbers[i + 1];
+        numbers.splice(i + 1, 1);
+        operators.splice(i, 1);
+      } else {
+        i++;
+      }
+    }
+
+    let result = numbers[0];
+    for (let i = 0; i < operators.length; i++) {
+      if (operators[i] === "+") {
+        result += numbers[i + 1];
+      } else if (operators[i] === "-") {
+        result -= numbers[i + 1];
+      } else {
+        console.log("Неподдерживаемый оператор");
+        return;
+      }
+    }
+    return result;
+  }
+  else {
+    console.log("Неверный ввод");
+    return;
+  }
 }
+
 console.log(calculate("+", 10, 5));
+
 console.log(calculate(["+", "-", "/"], [10, 2, 3, 2]));
+
 //5. Функции высшего порядка
-//Задан массив чисел. Создайте функцию высшего порядка applyOperation, 
-// которая принимает массив чисел и функцию операции и возвращает новый массив, 
-// к элементам которого применяет операцию. Например, функция applyOperation 
-//(arr, double) должна вернуть массив, где каждое число умножено на 2. 
-// Попробуйте использовать applyOperation со встроенным методом.map ().
-let newArrNumbers = [1, 2, 17, 44, 99, 7, 101, 1984, -10];
-function double(x) {
-    x *= 2;
-    return x;
-}
-;
-function applyOperation(arr, operation) {
+
+let newArrNumbers: number[] = [1, 2, 17, 44, 99, 7, 101, 1984, -10];
+
+function double (x: number): number {
+x*=2;
+return x
+};
+
+function applyOperation (arr:number[], operation: (x: number) => number): number[] {
     return arr.map(operation);
 }
-console.log(applyOperation(newArrNumbers, double));
+
+console.log(applyOperation(newArrNumbers, double));*/
+//TypeScript: объединение типов, работа с объектами, обобщения
+//1. Напишите обобщенную функцию findElement, которая принимает массив и искомый элемент.
+const numbers = [1, 2, 3, 4, 5];
+const target = 3;
+function findElement(arr, i) {
+    const result = arr.indexOf(i);
+    return result;
+}
+const index = findElement(numbers, target);
+console.log(`Индекс элемента ${target} в массиве: ${index}`);
+//2. Напишите обобщенную функцию mergeObjects, которая принимает два объекта и объединяет их в один.
+const person1 = { name: 'Alice', age: 30 };
+const person2 = { age: 25, city: 'New York' };
+function mergeObjects(obj1, obj2) {
+    return { ...obj1, ...obj2 };
+}
+const mergedPerson = mergeObjects(person1, person2);
+console.log(mergedPerson); // Результат: { name: 'Alice', age: 25, city: 'New York' }
 //# sourceMappingURL=index.js.map

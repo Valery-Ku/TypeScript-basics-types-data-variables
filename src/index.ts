@@ -102,7 +102,7 @@ break;
 
 //Функции в TypeScript
 //1. Функция расчета двойного факториала
-let yourNum:string | null = prompt(`Введите число n (n>=0).`);
+/*let yourNum:string | null = prompt(`Введите число n (n>=0).`);
 
 const num:number = Number(yourNum);
 
@@ -228,11 +228,7 @@ console.log(calculate("+", 10, 5));
 console.log(calculate(["+", "-", "/"], [10, 2, 3, 2]));
 
 //5. Функции высшего порядка
-//Задан массив чисел. Создайте функцию высшего порядка applyOperation, 
-// которая принимает массив чисел и функцию операции и возвращает новый массив, 
-// к элементам которого применяет операцию. Например, функция applyOperation 
-//(arr, double) должна вернуть массив, где каждое число умножено на 2. 
-// Попробуйте использовать applyOperation со встроенным методом.map ().
+
 let newArrNumbers: number[] = [1, 2, 17, 44, 99, 7, 101, 1984, -10];
 
 function double (x: number): number {
@@ -244,4 +240,32 @@ function applyOperation (arr:number[], operation: (x: number) => number): number
     return arr.map(operation);
 }
 
-console.log(applyOperation(newArrNumbers, double));
+console.log(applyOperation(newArrNumbers, double));*/
+
+
+//TypeScript: объединение типов, работа с объектами, обобщения
+
+//1. Напишите обобщенную функцию findElement, которая принимает массив и искомый элемент.
+
+const numbers = [1, 2, 3, 4, 5];
+const target = 3;
+
+function findElement<T>(arr: T[], i: T): number {
+    const result = arr.indexOf(i);
+    return result; 
+  }
+
+const index = findElement(numbers, target);
+console.log(`Индекс элемента ${target} в массиве: ${index}`);
+
+//2. Напишите обобщенную функцию mergeObjects, которая принимает два объекта и объединяет их в один.
+
+const person1 = { name: 'Alice', age: 30 };
+const person2 = { age: 25, city: 'New York' };
+
+function mergeObjects<T, U>(obj1: T, obj2: U): T & U {
+  return { ...obj1, ...obj2 }; 
+}
+
+const mergedPerson = mergeObjects(person1, person2);
+console.log(mergedPerson); // Результат: { name: 'Alice', age: 25, city: 'New York' }
